@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>دعوة عقد قرآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ── كل الأنماط ── */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f7f4ee;
+    --paper: #fffdf8;
+    --ink: #2c2a25;
+    --muted: #8a8473;
+    --line: #ddd6c4;
+    --accent: #b89561;
+    --accent-dark: #8c6f44;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; min-height: 100vh; min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Tajawal', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone {
+    width: 100%; min-height: 100vh; min-height: 100dvh;
+    background: var(--paper);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  #intro { position: absolute; inset: 0; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; z-index: 20; transition: opacity .6s ease, visibility .6s ease; padding: 20px; }
+  #intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .intro-eyebrow { font-size: 13px; letter-spacing: 2px; color: var(--muted); text-align: center; }
+  .intro-sub { font-size: 12px; color: var(--muted); margin-top: -18px; text-align: center; }
+  .envelope { width: 170px; height: 120px; position: relative; cursor: pointer; flex-shrink: 0; }
+  .env-back { position: absolute; inset: 0; background: #ece5d3; border-radius: 6px; }
+  .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 0; width: 0; border-style: solid; border-width: 60px 85px 0 85px; border-color: #e3dac3 transparent transparent transparent; transform-origin: top; transition: transform .5s ease; z-index: 3; }
+  .envelope.open .env-flap { transform: rotateX(180deg); }
+  .env-name { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; background: var(--ink); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Aref Ruqaa', serif; font-size: 15px; z-index: 4; }
+  .intro-hint { font-size: 11px; color: var(--muted); }
+  .card-pop { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.85); width: 230px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 26px 18px; text-align: center; opacity: 0; transition: opacity .5s ease, transform .5s ease; z-index: 10; pointer-events: none; }
+  .card-pop.show { opacity: 1; transform: translate(-50%, -58%) scale(1); }
+  .card-pop .small { font-size: 11px; color: var(--muted); margin: 0 0 6px; }
+  .card-pop .name { font-family: 'Aref Ruqaa', serif; font-size: 22px; margin: 0 0 10px; }
+  .card-pop .dots { color: var(--accent); letter-spacing: 4px; margin: 10px 0; }
+  .card-pop .host { font-size: 12px; color: var(--muted); margin: 0; }
+  .card-pop .host b { color: var(--ink); font-weight: 500; display: block; font-size: 14px; margin-top: 4px; }
+
+  #main { padding: 34px 22px 28px; opacity: 0; transition: opacity .6s ease; flex: 1; display: flex; flex-direction: column; }
+  #main.show { opacity: 1; }
+  .eyebrow { text-align: center; font-size: 12px; letter-spacing: 3px; color: var(--muted); margin: 0 0 22px; }
+  .portrait-frame { width: 130px; height: 170px; margin: 0 auto 18px; background: #e9e3d4; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+  .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .host-line { text-align: center; font-size: 12px; color: var(--muted); margin: 0; }
+  .host-name { text-align: center; font-size: 14px; margin: 4px 0 2px; color: var(--ink); }
+  .invite-line { text-align: center; font-size: 12px; color: var(--muted); margin: 2px 0 14px; }
+
+  .groom-image {
+    text-align: center;
+    margin: 0 auto 8px;
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  .groom-image img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 6px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid var(--line);
+  }
+
+  .dots-divider { text-align: center; color: var(--accent); letter-spacing: 6px; margin: 8px 0 22px; }
+
+  .details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; margin-bottom: 20px; }
+  .details .item { text-align: center; }
+  .details .label { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin: 0 0 6px; }
+  .details .value { font-size: 13px; color: var(--ink); margin: 0; line-height: 1.5; }
+
+  .countdown { text-align: center; margin-bottom: 20px; }
+  .countdown .label { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin: 0 0 8px; }
+  .countdown .clock { display: flex; justify-content: center; gap: 10px; }
+  .countdown .unit { background: var(--bg); border-radius: 6px; padding: 8px 10px; min-width: 46px; }
+  .countdown .unit .n { font-size: 16px; font-weight: 500; display: block; }
+  .countdown .unit .u { font-size: 9px; color: var(--muted); }
+
+  .map-section { margin-bottom: 18px; }
+  .map-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-align: center; margin: 0 0 8px; }
+  .map-box { height: 130px; border-radius: 8px; background: repeating-linear-gradient(0deg, #e7e1d2 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, #e7e1d2 0 1px, transparent 1px 22px), #f1ece0; position: relative; overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: opacity .2s; }
+  .map-box:hover { opacity: 0.8; }
+  .map-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); width: 22px; height: 22px; color: #c0392b; }
+  .map-pin svg { width: 100%; height: 100%; }
+  .map-loc-name { position: absolute; bottom: 8px; right: 10px; font-size: 10px; color: var(--muted); background: rgba(255,255,255,.8); padding: 2px 6px; border-radius: 4px; }
+
+  .actions { display: flex; gap: 10px; margin-top: auto; padding-top: 6px; }
+  .btn { flex: 1; border: none; border-radius: 8px; padding: 13px 10px; font-family: 'Tajawal', sans-serif; font-size: 13px; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+  .brand { text-align: center; font-size: 10px; color: var(--muted); margin-top: 22px; letter-spacing: 1px; }
+
+  #overlay { position: fixed; inset: 0; background: rgba(20,18,14,.45); display: flex; align-items: flex-end; justify-content: center; z-index: 50; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease; }
+  #overlay.show { opacity: 1; visibility: visible; }
+  .sheet { width: 100%; max-width: 500px; background: var(--paper); border-radius: 20px 20px 0 0; padding: 22px 22px 26px; max-height: 92vh; overflow-y: auto; transform: translateY(30px); transition: transform .35s ease; }
+  #overlay.show .sheet { transform: translateY(0); }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+  .sheet-title { font-size: 17px; margin: 0 0 4px; font-weight: 500; }
+  .sheet-sub { font-size: 12px; color: var(--muted); margin: 0; }
+  .close-btn { background: none; border: none; font-size: 18px; color: var(--muted); cursor: pointer; line-height: 1; padding: 4px; }
+  .field { margin-bottom: 16px; }
+  .field-label { font-size: 12px; color: var(--muted); margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+  .field input[type="text"], .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: 'Tajawal', sans-serif; font-size: 14px; background: var(--paper); color: var(--ink); resize: none; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+  .char-count { font-size: 10px; color: var(--muted); text-align: left; margin-top: 4px; }
+  .toggle-row { display: flex; gap: 10px; }
+  .toggle-btn { flex: 1; padding: 11px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); font-size: 13px; font-family: 'Tajawal', sans-serif; cursor: pointer; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .toggle-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .toggle-btn.no.active { background: #7a2e2e; border-color: #7a2e2e; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+  .stepper button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font-size: 16px; cursor: pointer; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .stepper .count { font-size: 15px; font-weight: 500; }
+  .sig-wrap { border: 1px solid var(--line); border-radius: 8px; position: relative; height: 110px; background: var(--paper); touch-action: none; }
+  #sigPad { width: 100%; height: 100%; touch-action: none; border-radius: 8px; display: block; }
+  .sig-clear { position: absolute; top: 8px; left: 8px; background: none; border: none; color: var(--muted); font-size: 11px; cursor: pointer; }
+  .submit-btn { width: 100%; background: var(--ink); color: #fff; border: none; border-radius: 8px; padding: 14px; font-size: 14px; font-family: 'Tajawal', sans-serif; cursor: pointer; margin-top: 6px; }
+  .submit-btn:active { transform: scale(.98); }
+  #thanks { display: none; text-align: center; padding: 30px 10px 6px; }
+  #thanks svg { width: 46px; height: 46px; color: var(--accent-dark); margin-bottom: 12px; }
+  #thanks h3 { margin: 0 0 6px; font-size: 16px; }
+  #thanks p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 380px) {
+    .groom-image img { max-width: 280px; }
+    .details .value { font-size: 11px; }
+    .countdown .unit { min-width: 38px; padding: 6px 6px; }
+    .countdown .unit .n { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- INTRO -->
+  <div id="intro">
+    <div>
+      <p class="intro-eyebrow">دعوة خاصة</p>
+      <p class="intro-sub"></p>
+    </div>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-name">دعوة</div>
+      <div class="env-flap"></div>
+    </div>
+    <p class="intro-hint">اضغط لفتح الدعوة</p>
+    <div class="card-pop" id="cardPop">
+      <p class="small">دعوة</p>
+      <p class="name">ضيفنا الكريم</p>
+      <p class="dots">⋯</p>
+      <p class="host">نتشرف<br><b>بدعوتكم لحفل عقد قرآن</b></p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <p class="eyebrow">دعوة عقد قرآن</p>
+
+    <div class="portrait-frame">
+      <img src="https://cdn.phototourl.com/free/2026-07-03-d234ed8a-12c0-4446-9ab6-b9aa2bafc6e1.png" alt="العروسان">
+    </div>
+
+    <p class="host-line">نتشرف</p>
+    <p class="host-name">بكل محبة وسرور ان ندعوكم
+       لمشاركتنا فرحة عقد قرآن</p>
+    <p class="invite-line"></p>
+
+    <div class="groom-image">
+      <img src="https://cdn.phototourl.com/free/2026-07-03-1bff1004-5944-4b9e-b0ce-80b0acdb8091.png" alt="العريس">
+    </div>
+
+    <div class="dots-divider">⋯</div>
+
+    <div class="details">
+      <div class="item">
+        <p class="label">التاريخ</p>
+        <p class="value">18 يوليو<br>2026</p>
+      </div>
+      <div class="item">
+        <p class="label">الوقت</p>
+        <p class="value">8:30 مساءً<br>السبت</p>
+      </div>
+      <div class="item">
+        <p class="label">المكان</p>
+        <p class="value">منزل عيسى كايد<br>كلباء - الغبل 6</p>
+      </div>
+    </div>
+
+    <div class="countdown">
+      <p class="label">العد التنازلي</p>
+      <div class="clock">
+        <div class="unit"><span class="n" id="cdDays">--</span><span class="u">يوم</span></div>
+        <div class="unit"><span class="n" id="cdHours">--</span><span class="u">ساعة</span></div>
+        <div class="unit"><span class="n" id="cdMins">--</span><span class="u">دقيقة</span></div>
+        <div class="unit"><span class="n" id="cdSecs">--</span><span class="u">ثانية</span></div>
+      </div>
+    </div>
+
+    <!-- قسم الخريطة مع الرابط الحقيقي -->
+    <div class="map-section">
+      <p class="map-label">الموقع</p>
+      <a href="https://maps.app.goo.gl/DRMpdktNgQ1pQTe86" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block;">
+        <div class="map-box">
+          <div class="map-pin">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <span class="map-loc-name">منزل عيسى كايد</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="openRsvp">تأكيد الحضور</button>
+      <button class="btn btn-secondary" id="addCal">أضف للتقويم</button>
+    </div>
+
+    <p class="brand">⋯</p>
+  </div>
+
+</div>
+
+<!-- مودال RSVP -->
+<div id="overlay">
+  <div class="sheet">
+    <div id="rsvpForm">
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-title">تأكيد الحضور</p>
+          <p class="sheet-sub">يرجى تأكيد حضوركم حفل عقد القرآن</p>
+        </div>
+        <button class="close-btn" id="closeBtn">✕</button>
+      </div>
+      <div class="field">
+        <p class="field-label">👤 الاسم</p>
+        <input type="text" id="guestName" placeholder="اكتب اسمك">
+      </div>
+      <div class="field">
+        <p class="field-label">هل ستحضر؟</p>
+        <div class="toggle-row">
+          <button class="toggle-btn yes active" id="btnYes">✓ نعم، سأحضر</button>
+          <button class="toggle-btn no" id="btnNo">✕ للأسف لا أستطيع</button>
+        </div>
+      </div>
+      <div class="field" id="guestCountField">
+        <p class="field-label">👥 عدد الحضور</p>
+        <div class="stepper">
+          <button id="minusBtn">−</button>
+          <span class="count" id="guestCount">1</span>
+          <button id="plusBtn">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <p class="field-label">💬 رسالة (اختياري)</p>
+        <textarea id="msgField" rows="3" maxlength="200" placeholder="بالمباركة"></textarea>
+        <p class="char-count"><span id="charCount">0</span>/200</p>
+      </div>
+      <div class="field" id="sigField">
+        <p class="field-label">✎ التوقيع (اختياري)</p>
+        <div class="sig-wrap">
+          <canvas id="sigPad"></canvas>
+          <button class="sig-clear" id="sigClear">مسح</button>
+        </div>
+      </div>
+      <button class="submit-btn" id="submitBtn">إرسال التأكيد</button>
+    </div>
+    <div id="thanks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>شكراً لتأكيدكم</h3>
+      <p>بانتظار حضوركم بكل سرور</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── فتح الظرف ──
+  const envelope = document.getElementById('envelope');
+  const intro = document.getElementById('intro');
+  const cardPop = document.getElementById('cardPop');
+  const mainEl = document.getElementById('main');
+
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    setTimeout(() => cardPop.classList.add('show'), 350);
+    setTimeout(() => {
+      intro.classList.add('hidden');
+      mainEl.classList.add('show');
+    }, 1700);
+  });
+
+  // ── العد التنازلي (توقيت الإمارات) ──
+  const target = new Date('2026-07-18T20:30:00+04:00');
+  const cdDays = document.getElementById('cdDays');
+  const cdHours = document.getElementById('cdHours');
+  const cdMins = document.getElementById('cdMins');
+  const cdSecs = document.getElementById('cdSecs');
+
+  function tick() {
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+    cdDays.textContent = String(d).padStart(2, '0');
+    cdHours.textContent = String(h).padStart(2, '0');
+    cdMins.textContent = String(m).padStart(2, '0');
+    cdSecs.textContent = String(s).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ── المودال ──
+  const overlay = document.getElementById('overlay');
+  document.getElementById('openRsvp').addEventListener('click', () => overlay.classList.add('show'));
+  document.getElementById('closeBtn').addEventListener('click', () => overlay.classList.remove('show'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+  // ── إضافة للتقويم (يعمل على آيفون وجميع الأجهزة عبر ملف .ics) ──
+  document.getElementById('addCal').addEventListener('click', function() {
+    const startDate = '20260718T203000';
+    const endDate = '20260718T233000';
+    const timezone = 'Asia/Dubai';
+    
+    const eventData = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Wedding Invite//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@wedding',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+      'DTSTART;TZID=' + timezone + ':' + startDate,
+      'DTEND;TZID=' + timezone + ':' + endDate,
+      'SUMMARY:حفل عقد قرآن - عائلة صلبوخ وعائلة عيسى كايد',
+      'LOCATION:منزل عيسى كايد، كلباء - الغبل 6',
+      'DESCRIPTION:يسرنا دعوتكم لحضور حفل عقد قرآن.\nالموقع: https://maps.app.goo.gl/DRMpdktNgQ1pQTe86',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\n');
+
+    // إنشاء ملف .ics وتنزيله (سيفتحه الآيفون تلقائياً في تطبيق التقويم)
+    const blob = new Blob([eventData], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'wedding_invite.ics';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+  });
+
+  // ── تبديل الحضور ──
+  const btnYes = document.getElementById('btnYes');
+  const btnNo = document.getElementById('btnNo');
+  const guestCountField = document.getElementById('guestCountField');
+  btnYes.addEventListener('click', () => {
+    btnYes.classList.add('active'); btnNo.classList.remove('active');
+    guestCountField.style.display = '';
+  });
+  btnNo.addEventListener('click', () => {
+    btnNo.classList.add('active'); btnYes.classList.remove('active');
+    guestCountField.style.display = 'none';
+  });
+
+  // ── عداد الضيوف ──
+  let guestCount = 1;
+  const guestCountEl = document.getElementById('guestCount');
+  document.getElementById('plusBtn').addEventListener('click', () => {
+    guestCount = Math.min(20, guestCount+1); guestCountEl.textContent = guestCount;
+  });
+  document.getElementById('minusBtn').addEventListener('click', () => {
+    guestCount = Math.max(1, guestCount-1); guestCountEl.textContent = guestCount;
+  });
+
+  // ── عدد الأحرف ──
+  const msgField = document.getElementById('msgField');
+  const charCount = document.getElementById('charCount');
+  msgField.addEventListener('input', () => { charCount.textContent = msgField.value.length; });
+
+  // ── لوح التوقيع ──
+  const canvas = document.getElementById('sigPad');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, lastX = 0, lastY = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.strokeStyle = '#2c2a25';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+  }
+
+  function pos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    return [cx, cy];
+  }
+
+  function start(e) { e.preventDefault(); drawing = true; [lastX, lastY] = pos(e); }
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const [x, y] = pos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y); ctx.stroke();
+    [lastX, lastY] = [x, y];
+  }
+  function end(e) { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end, { passive: false });
+
+  document.getElementById('sigClear').addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  });
+
+  setTimeout(resizeCanvas, 80);
+  window.addEventListener('resize', resizeCanvas);
+
+  // ── إرسال البيانات إلى Google Sheets ──
+  document.getElementById('submitBtn').addEventListener('click', async function() {
+    const name = document.getElementById('guestName').value.trim();
+    if (!name) {
+      alert('✋ الرجاء إدخال اسمك');
+      document.getElementById('guestName').focus();
+      return;
+    }
+
+    const attending = document.getElementById('btnYes').classList.contains('active') ? 'نعم' : 'لا';
+    const guests = document.getElementById('guestCount').textContent;
+    const message = document.getElementById('msgField').value.trim();
+    const signatureDataUrl = canvas.toDataURL('image/png');
+
+    const data = {
+      name: name,
+      attending: attending,
+      guests: parseInt(guests),
+      message: message,
+      signature: signatureDataUrl
+    };
+
+    // 🔴 ضع هنا رابط Web App الخاص بك من Google Apps Script
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfy.../exec';
+
+    try {
+      await fetch(WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      document.getElementById('rsvpForm').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      
+      setTimeout(() => {
+        overlay.classList.remove('show');
+      }, 1800);
+
+      setTimeout(() => {
+        document.getElementById('rsvpForm').style.display = '';
+        document.getElementById('thanks').style.display = 'none';
+        document.getElementById('guestName').value = '';
+        document.getElementById('msgField').value = '';
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('guestCount').textContent = '1';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        document.getElementById('btnYes').classList.add('active');
+        document.getElementById('btnNo').classList.remove('active');
+        document.getElementById('guestCountField').style.display = '';
+      }, 2400);
+
+    } catch (error) {
+      alert('❌ حدث خطأ، حاول مرة أخرى');
+      console.error(error);
+    }
+  });
+</script>
+
+</body>
+</html>
